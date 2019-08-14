@@ -55,7 +55,7 @@ Note that when you want to use other devices to access your http server, remembe
 Scripting API
 ---
 
-- ABLoader
+- **ABLoader**
 
   Methods | Description | Parameters
   -|-|-
@@ -66,7 +66,7 @@ Scripting API
   void Dispose() | All objects that were loaded from this bundle will be destroyed as well. If there are game objects in your Scene referencing those assets, the references to them will become missing. |
   string[] GetAllAssetNames() | Return all asset names in the AssetBundle, otherwise empty string array is returned. |
 
-- ABManifestLoader
+- **ABManifestLoader**
 
   Methods | Description | Parameters
   -|-|-
@@ -76,7 +76,7 @@ Scripting API
   void Dispose() | All objects that were loaded from this mainifest will be destroyed as well. |
   bool HasAssetBundle(string abName) | Check if an AssetBundle contains a specific object. | Returns true if an object referred to by name is contained in the AssetBundle, false otherwise.
 
-- MultiABLoader
+- **MultiABLoader**
 
   Methods | Description | Parameters
   -|-|-
@@ -84,7 +84,7 @@ Scripting API
   Object LoadAsset(string abName, string assetName, bool isCache) | Loads asset with name from the bundle. | abName: Name of the asset bundle. <br> assetName: You should specify exactly the name that was in AssetBundleBuild object, that is the object's relative path with the file extension. </br> <br> isCache: Load asset from asset bundles or cache, if you need to load this asset frequently, we recommended that you enable it. </br>
   void Dispose() | All objects that were loaded from these bundles will be destroyed as well. If there are game objects in your Scene referencing those assets, the references to them will become missing. |
 
-- ABLoaderManager
+- **ABLoaderManager**
 
   Methods | Description | Parameters
   -|-|-
@@ -95,7 +95,7 @@ Scripting API
   static int GetDownloadIntProgress() | Returns a int-point value between 0 and 100, indicating the progress of downloading body data from the server. |
   static void Dispose(string abName) | All objects that were loaded from this bundle will be destroyed as well. If there are game objects in your Scene referencing those assets, the references to them will become missing. | abName: Name of the asset bundle.
 
-- AssetBundleManager
+- **AssetBundleManager**
 
   Methods | Description | Parameters
   -|-|-
@@ -105,7 +105,7 @@ Scripting API
   void Dispose(string sceneName) | All objects that were loaded from this directory's bundle will be destroyed as well. If there are game objects in your Scene referencing those assets, the references to them will become missing. | sceneName: AB_Resources first level directory name.
   void DisposeUnloaded(params string[] excludeScenes) | Compressed file data for assets inside the bundle will be unloaded, but any actual objects already loaded from this bundle will be kept intact. Of course you won't be able to load any more objects from this bundle. | excludeScenes: Exclude bundle in these directories.
 
-- AssetBundleInstaller
+- **AssetBundleInstaller**
 
   AssetBundleInstaller will work automatically when you put its prefab in the `Resources/Installers/` directory.
 

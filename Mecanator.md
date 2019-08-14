@@ -1,6 +1,8 @@
 StateMachineHandler
 ---
 
+[[https://github.com/chaolunner/UnityFramework/wiki/images/state-machine-handler.png]]
+
 it's a component that can be added to a state machine state. It's the base class every handler on a state derives from
 
 StateMachineHandler has some predefined handlers : <a href="#onstateenterhandler">OnStateEnterHandler</a>, <a href="#onstateexithandler">OnStateExitHandler</a>, <a href="#onstateikhandler">OnStateIKHandler</a>, <a href="#onstatemovehandler">OnStateMoveHandler</a>, <a href="#onstateupdatehandler">OnStateUpdateHandler</a>, <a href="#onstatemachineenterhandler">OnStateMachineEnterHandler</a>, <a href="#onstatemachineexithandler">OnStateMachineExitHandler</a>, <a href="#onstatenormalizedtimehandler">OnStateNormalizedTimeHandler</a>
@@ -39,6 +41,8 @@ StateMachineHandler has some predefined handlers : <a href="#onstateenterhandler
 
 StateMachineAction
 ---
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/state-machine-action.png]]
 
 StateMachineAction has some predefined actions : <a href="#setboolparameter">SetBoolParameter</a>, <a href="#setintparameter">SetIntParameter</a>, <a href="#setfloatparameter">SetFloatParameter</a>, <a href="#setlayerweights">SetLayerWeights</a>, <a href="#publishevent">PublishEvent</a>, <a href="#publishstate">PublishState</a>, <a href="#repeat">Repeat</a>, <a href="#logmessage">LogMessage</a>, <a href="#debugbreak">DebugBreak</a>, <a href="#executedelegateaction">ExecuteDelegateAction</a>, <a href="#delegateaction">DelegateAction</a>
 

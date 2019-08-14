@@ -5,6 +5,8 @@ Quick Start
 
 - Use the `~` key switch console system, Use the `esc` key turn off console system
 
+  [[https://github.com/chaolunner/UnityFramework/wiki/images/console.png]]
+
 - Find the `Plugins/UniEasy/Resources/Kernel/Console.prefab` and select `Server` component
 
 - Set the port on the `Server` component (default value is 55055)

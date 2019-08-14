@@ -42,6 +42,10 @@ ScriptableObject Window
 
 - Right click in Project Window and Select Create -> Custom Script -> ScriptableObject Window
 
+  [[https://github.com/chaolunner/UnityFramework/wiki/images/custom-script.png]]
+
+  [[https://github.com/chaolunner/UnityFramework/wiki/images/scriptable-object-window.png]]
+
 - You can use search or drop-down menu select a `ScriptableObject` (you can found all `ScriptableObject` in project)
 
 - Click `Create Button` create you selected class as a `.asset` file
@@ -51,12 +55,16 @@ Template Script Window
 
 - Right click in Project Window and Select Create -> Custom Script -> Template Script Window
 
+  [[https://github.com/chaolunner/UnityFramework/wiki/images/template-script-window.png]]
+
 - You can use search or drop-down menu select a `IScriptAssetInstaller` (you can found all `IScriptAssetInstaller` in project)
 
 - Click `Create Button` create you selected template script as a `.cs` file
 
 Hierarchy Context Menu
 ---
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/hierarchy-context-menu.png]]
 
 The `ContextMenu` functions you want to called must are `Static`. You can set the split line by setting the priority value (split line every 50 values). You even can call a method with a parameter and the parameter type must be set as `System.Object`. The enter parameter is you current selected Object
 
@@ -87,7 +95,9 @@ BatchProcessingWindow
 
 Click the `Window -> Batch Processing Window` button on the menu bar to Open the Batch Processing Window
 
-It can do the following: 
+[[https://github.com/chaolunner/UnityFramework/wiki/images/batch-processing-window.png]]
+
+It can do the following:
 
 - Order gameObjects and format gameObjects name in Hierarchy
 

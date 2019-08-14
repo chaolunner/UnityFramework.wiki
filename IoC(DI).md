@@ -107,6 +107,8 @@ Context
 
   All MonoInstallers will be called `InstallBindings()` function when before scenes loaded
 
+  [[https://github.com/chaolunner/UnityFramework/wiki/images/project-context.png]]
+
 - SceneContext
 
   SceneContext need to added to scene root gameObject
@@ -116,3 +118,5 @@ Context
   All MonoInstallers will be called `InstallBindings()` function when SceneContext's gameObject `Awake()`
 
   **Important** you need to set `SceneContext` `Script Execution Order` high than Default Time
+
+  [[https://github.com/chaolunner/UnityFramework/wiki/images/scene-context.png]]

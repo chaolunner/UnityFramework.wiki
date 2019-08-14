@@ -65,6 +65,8 @@ Then you can use `ScriptableObject Window` to create it
 
 I also Add `EasyBlock` you can right click `Hierarchy` gameObject Select UniEasy -> `Export Block` or `Export Block Group` to export preference
 
+[[https://github.com/chaolunner/UnityFramework/wiki/images/hierarchy-context-menu.png]]
+
 **The structure of the exported blocks needs to meet the following conditions**
 
 ```
@@ -83,7 +85,7 @@ BlockGroup(GameObject) [Right Click Export Block Group]
     ...  (Prefab)
 ```
 
-PrefabsUtility 
+PrefabsUtility
 ---
 
 Selected all you want to apply changes prefabs in the Hierarchy, then right click select `UniEasy -> Apply Changes To Selected Prefabs` or click the `GameObject -> Apply Changes To Selected Prefabs` button on the menu bar
