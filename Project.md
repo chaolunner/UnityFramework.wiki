@@ -91,3 +91,24 @@ Use UnityFrameworkStreamingAssets for example
 - `$ git rm --cached Assets/StreamingAssets`
 
 - `$ rm -rf Assets/StreamingAssets`
+
+Replacing SSH with HTTPS in Submodule
+---
+
+- Edit .gitmodules file
+
+  ```
+  [submodule "Assets/UnityFramework"]
+      path = Assets/UnityFramework
+      url = https://github.com/chaolunner/UnityFramework.git
+  [submodule "Assets/StreamingAssets"]
+      path = Assets/StreamingAssets
+      url = https://github.com/chaolunner/EasyFrameworkStreamingAssets.git
+  ```
+
+- Open Terminal and Enter the following commands
+
+  ```
+  git submodule sync
+  git submodule update --init
+  ```
