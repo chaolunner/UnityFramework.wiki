@@ -1,202 +1,270 @@
-ReorderableListDrawer
+Reorderable Attribute
 ---
-
-[[https://github.com/chaolunner/UnityFramework/wiki/images/reoderable-list-structure.png]]
-
-- **Usage**
-
-  To draw an array as a ReorderableList, mark the property with the Reorderable attribute
-  ```
-  // Add this `using` statement to the top of your file
-  using UniEasy;
-
-  public class ReordrableListTest : MonoBehaviour
-  {
-      [Reorderable]
-      public string[] stringArray; // This will be drawn with a ReorderableList
-
-      public List<string> stringList; // This will be drawn as a default array
-  }
-  ```
-
-- **Inline `ScriptableObject` editing**
-
-  Edit settings stored in a ScriptableObject in the inspector with the Reorderable attribute
-
-  ```
-  public class SkinData : ScriptableObject
-  {
-      public string Id;
-      public Sprite Sprite;
-  }
-
-  public class TestEntity : MonoBehaviour
-  {
-      public string EntityName;
-
-      // Add the Reorderable attribute to edit the ScriptableObject in the GameObject inspector
-      // When the Skin is empty, a Create button will be displayed on the right of the inspector on the right side of the Skin column
-      // When the Skin is not empty, a Foldout button will be displayed, and you can quickly check the internal data of SkinData through it.
-      [Reorderable]
-      public SkinData Skin;
-  }
-  ```
-
-- **Custom Inspectors**
-
-  Custom inspectors will not automatically draw arrays as ReorderableLists unless they inherit from ReorderableDrawer
-
-  ```
-  [CustomEditor(typeof(YourCustomClass))]
-  public class CustomReorderableInspector : ReorderableDrawer
-  {
-      // Called by OnEnable
-      protected override void Initialize()
-      {
-          base.Initialize();
-      }
-
-      // Override this function to draw
-      protected override void DrawInspector()
-      {
-          // Draw all properties
-          // Change DrawPropertiesAll function or Add new functions here
-          /*
-          DrawPropertiesAll();
-          */
-
-          // Write your custom inspector functions here
-          EditorGUILayout.HelpBox("This is a custom inspector", MessageType.Info);
-      }
-  }
-  ```
-
-  You can also refer to `EntityBehaviourDrawer`, `FeatureDrawer`
-
-- **Draw Object Reference Property Field in List**
-
-  ```
-  // Add this `using` statement to the top of your file
-  using UniEasy;
-
-  public class ReordrableComponent : MonoBehaviour
-  {
-      public float FloatValue;
-      public string StringValue;
-  }
-
-  public class ReordrableListTest : MonoBehaviour
-  {
-      // Important is add isDrawObjectReference = true
-      [Reorderable (isDrawObjectReference: true)]
-      public ReordrableComponent[] List1;
-      [Reorderable (isDrawObjectReference: true)]
-      public ScriptableObject[] List2;
-  }
-  ```
-
-- **DropdownMenuAttribute**
-
-  Use `DropdownMenuAttribute` can quickly override the dropdown menu function of reorderable list
-
-  DropdownMenuAttribute(typeof(`T`)), `T` is the parent class of the class you want to add
-
-  Also can be referred to `EntityBehaviour`, `Feature`, `StateMachineHandler`, `PublishEvent`
-
-  ```
-  public class ReordrableListTest : MonoBehaviour
-  {
-      [Reorderable, DropdownMenuAttribute(typeof(RuntimeComponent))]
-      public ReordrableComponent[] List1;
-  }
-  ```
-
-- **BackgroundColorAttribute**
-
-  Use `BackgroundColorAttribute` can add a custom background to your reorderable list, making it easier for you to distinguish your list
-
-  Also can be referred to `EntityBehaviour`, `Feature`, `StateMachineHandler`, `SceneInstaller`, `Context`
-
-  ```
-  public class ReordrableListTest : MonoBehaviour
-  {
-      [Reorderable, BackgroundColor("#00808080")]
-      public ReordrableComponent[] List1;
-  }
-  ```
-
-ReorderableDrawer
----
-
-`ReorderableDrawer` Inherit from `PropertyDrawer`, can draw array or list property(SerializedProperty) who has ReorderableAttribute
-
-We can't use `EditorGUI.PropertyField()` directly, because Unity don't want `PropertyDrawer` deal the array or list
-
-So I use `EasyGUI.PropertyField()` bypassing the restrictions of unity, maybe this is not a wise decision, but why not try it :P
-
-ReorderableInspectableDrawer
----
-
-Unity provided ReorederableList only support SerializedProperty, so I created `InspectableReorderableList` to support editing `InspectableProperty`
-
-`ReorderableInspectableDrawer` Inherit from `InspectableDrawer`, can draw array or list property(InspectableProperty) who has ReorderableAttribute. See Also: <a href="#inspectabledrawer">InspectableDrawer</a> class
 
 ```
-[InspectablePropertyDrawer (typeof(ReorderableAttribute))]
-public class ReorderableInspectableDrawer : InspectableDrawer
+using System.Collections.Generic;
+using UnityEngine;
+using UniEasy;
+
+public class ReorderableListOverview : MonoBehaviour
 {
-    // Draw the property inside the given rect
-    public override void OnGUI(Rect position, InspectableProperty property, GUIContent label)
+    [Reorderable]
+    public List<GameObject> A;
+}
+```
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/reoderable-attribute.png]]
+
+BackgroundColor Attribute
+---
+
+```
+public class ReorderableListOverview : MonoBehaviour
+{
+    [Reorderable, BackgroundColor("#00408080")]
+    public List<GameObject> A;
+}
+```
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/background-color-attribute.png]]
+
+State Machine Behaviour
+---
+
+```
+public class StateMachineActionObject
+{
+    public Animator Animator;
+    public AnimatorStateInfo StateInfo;
+    public int LayerIndex;
+    public int PathHash;
+    public AnimatorState State;
+}
+```
+
+```
+public abstract class StateMachineAction : ScriptableObject
+{
+   public abstract void Execute(StateMachineActionObject smao);
+}
+```
+
+```
+public class StateMachineHandler : StateMachineBehaviour
+{
+    [Reorderable, BackgroundColor("#00008080") ]
+    public List<StateMachineAction> Actions = new List<StateMachineAction>();
+    public bool IgnoreWeight = false;
+}
+```
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/reorderable-state-machine-behaviour.png]]
+
+DropdownMenu Attribute
+---
+
+```
+public class StateMachineHandler : StateMachineBehaviour
+{
+    [Reorderable, DropdownMenu(typeof(StateMachineAction)), BackgroundColor("#00008080")]
+    public List<StateMachineAction> Actions = new List<StateMachineAction>();
+    public bool IgnoreWeight = false;
+}
+```
+
+After adding the DropdownMenuAttribute, the plus button changes.
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/dropdown-menu-add-button.png]]
+
+By clicking the plus sign, a drop-down menu will pop up.
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/dropdown-menu-attribute.png]]
+
+Select a class in the drop-down menu to create a nested ScriptableObject in the Object.
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/nested-scriptable-object.png]]
+
+The type parameter in the DropdownMenuAttribute can limit the class displayed in the drop-down menu to be a subclass of this type.
+
+You can adjust the parameters by selecting nested ScriptableObject, but it's not intuitive or convenient.
+
+So is time to ObjectReferenceAttribute go on stage.
+
+ObjectReference Attribute
+---
+
+```
+public class StateMachineHandler : StateMachineBehaviour
+{
+    [Reorderable, DropdownMenu(typeof(StateMachineAction)), BackgroundColor("#00008080"), ObjectReference]
+    public List<StateMachineAction> Actions = new List<StateMachineAction>();
+    public bool IgnoreWeight = false;
+}
+```
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/object-reference-attribute.png]]
+
+**As you can see, it will draw as many fields as possible for the Object you reference.**
+
+```
+public class ReorderableListOverview : MonoBehaviour
+{
+    [Reorderable, BackgroundColor("#00408080"), ObjectReference]
+    public List<GameObject> A;
+}
+```
+[[https://github.com/chaolunner/UnityFramework/wiki/images/object-reference-overview.png]]
+
+It's not hard for you to find that this attribute is a custom drawing of ReorderableList elements.
+
+So, if you want to customize the drawing of a certain type of element, you can also refer to the **ObjectReferenceDrawer**
+
+```
+[CustomPropertyDrawer(typeof(ObjectReferenceAttribute))]
+public class ObjectReferenceDrawer : PropertyDrawer
+{
+    public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+    {   
+        ...
+    }
+
+    public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
     {
-        // Draw the InspectableReorderableList, Please check the code for the details
+        ...
+    }
+}
+```
+
+So far ReorderableList has brought us great convenience, but it still goes beyond that.
+
+Many times, we don't need a class to inherit MonoBehaviour or ScriptableObject, but we also want to modify the fields of this class directly under the Inspector.
+
+So is time to RuntimeObjectAttribute go on stage.
+
+RuntimeObject Attribute
+---
+
+```
+[UniEasy.ContextMenu("Runtime/C")]
+public class C
+{
+    public int D;
+    public string E;
+}
+```
+
+You can use **UniEasy.ContextMenuAttribute** to classify items in the drop-down menu.
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/reorderable-context-menu.png]]
+
+```
+public class ReorderableListOverview : MonoBehaviour
+{
+    [Reorderable, BackgroundColor("#00408080"), ObjectReference]
+    public List<GameObject> A;
+    [Reorderable, BackgroundColor("#00808080"), DropdownMenu(typeof(C)), RuntimeObject]
+    public List<string> B;
+}
+```
+
+**The RuntimeObjectAttribute must be used with the DropdownMenuAttribute, and the array element type must be string.**
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/runtime-object-attribute.png]]
+
+**RuntimeObject does not support reference types, so don't add GameObject or ScriptableObject type fields!!!**
+
+You can instance this class through the **RuntimeObject.FromJson()** method.
+
+And convert this class to a string through the **RuntimeObject.ToJson()** method.
+
+```
+public class ReorderableListOverview : MonoBehaviour
+{
+    void Start()
+    {
+        Debug.Log(B[0]);
+        object obj = RuntimeObject.FromJson(B[0]);
+        Debug.Log(RuntimeObject.ToJson(obj));
+    }
+}
+```
+
+RuntimeObject with Reorderable Attribute and Multi-level Nested
+---
+
+It is worth mentioning that the fields in the RuntimeObject also support the RuntimeObjectAttribute, and support the multi-level nesting of the RuntimeObject.
+
+```
+[UniEasy.ContextMenu("Runtime/C")]
+public class C
+{
+    public int D;
+    public string E;
+    [Reorderable, BackgroundColor("#00808080"), DropdownMenu(typeof(C)), RuntimeObject]
+    public List<string> F;
+}
+```
+
+[[https://github.com/chaolunner/UnityFramework/wiki/images/nested-runtime-object.png]]
+
+It also supports custom drawing of fields.
+
+```
+[RuntimeCustomPropertyDrawer(typeof(RangeAttribute))]
+public class RuntimeRangeDrawer : RuntimePropertyDrawer
+{
+    public override void OnGUI(Rect position, RuntimeSerializedProperty property, GUIContent label)
+    {
+        ...
+    }
+
+    public override float GetPropertyHeight(RuntimeSerializedProperty property, GUIContent label)
+    {
         ...
     }
 }
 ```
 
 ```
-public class ViewComponent : RuntimeComponent
+[UniEasy.ContextMenu("Runtime/C")]
+public class C
 {
-    [Reorderable]
-    public List<Transform> Transforms;
+    [Range(0, 10)]
+    public int D;
 }
 ```
 
-InspectableDrawer
+[[https://github.com/chaolunner/UnityFramework/wiki/images/runtime-object-property-drawer.png]]
+
+Expand ReorderableList or RuntimeObject
 ---
 
-Is same as `PropertyDrawer`, The only difference is that it acts on the object of the `InspectableProperty` type and `PropertyDrawer` acts on the object of the `SerializedProperty` type
+Finally, if you want to expand them.
 
-So If you want to the InspectableProperty, it has the same effect as SerializedProperty does, you need to use InspectableDrawer rewrite the class that inherits from the PropertyDrawer
+You can try to inherit **ReorderableListDrawer**, refer to **EntityBehaviourDrawer**.
 
-Also can be referred to <a href="#reorderableinspectabledrawer">ReorderableInspectableDrawer</a>, `InspectorDisplayDrawer`, `MinMaxRangeDrawer`, `RangeDrawer`
+```
+[CustomEditor(typeof(EntityBehaviour), true)]
+public class EntityBehaviourDrawer : ReorderableListDrawer
+{
+    protected override void DrawInspector()
+    {
+        base.DrawInspector();
+        ...
+    }
+}
+```
 
-EasyGUI(SerializedProperty)
----
+You can try to inherit **RuntimeObjectDrawer**, refer to **RuntimeFeatureDrawer**.
 
-EasyGUI is a partial class for drawing properties(SerializedProperty).
-
-EasyGUI(InspectableProperty)
----
-
-EasyGUI is a partial class for drawing properties(InspectableProperty). See Also: <a href="#inspectableobject">InspectableObject</a> class, <a href="#inspectableproperty">InspectableProperty</a> class
-
-InspectableObject
----
-
-InspectableObject and InspectableProperty are classes for editing properties on objects(System.Object) in a completely generic way that automatically handles undo and styling UI for prefabs
-
-InspectableObject is used in conjunction with InspectableProperty and Editor classes
-
-It exists only to make up for the problem that `SerializedObject` only can editing properties on UnityEngine.Object objects
-
-See Also: <a href="#inspectableproperty">InspectableProperty</a> class
-
-InspectableProperty
----
-
-InspectableProperty and InspectableObject are classes for editing properties on objects(System.Object) in a completely generic way that automatically handles undo and styling UI for prefabs
-
-InspectableProperty is used in conjunction with InspectableObject and Editor classes. See Also: <a href="#inspectableobject">InspectableObject</a> class
-
-It exists only to make up for the problem that `SerializedProperty` only can editing properties on UnityEngine.Object objects
+```
+[CustomPropertyDrawer(typeof(RuntimeFeatureAttribute))]
+public class RuntimeFeatureDrawer : RuntimeObjectDrawer
+{
+    public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+    {
+        base.OnGUI(mainPosition, property, label);
+        ...
+    }
+}
+```
