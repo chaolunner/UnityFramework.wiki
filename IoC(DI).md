@@ -52,7 +52,7 @@ Dependency Injection
         [Inject]
         public Init(IBar bar)
         {
-                this.bar = bar;
+            this.bar = bar;
         }
     }
     ```
@@ -78,6 +78,15 @@ Dependency Injection
   After `var bar = new Bar()` don't forgot use `DiContainer.Inject (bar)`;
 
   If Bar is sub class of MonoBehaviour, It is better add `DiContainer.Inject (this)` to `void Awake ()`
+
+Multiple Constructors
+---
+
+In general, a class will be created by binding. eg: `Container.Bind<IBar>().To<Bar>().FromInstance(new Bar()).AsSingle();`
+
+But if your Bar class have multiple constructors, you need to specify a constructor through the **InjectAttribute** to make the function of automatic instance creation available.
+
+Or just keep one public constructor.
 
 Installer
 ---
