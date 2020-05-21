@@ -1,7 +1,7 @@
 Using AssetBundles
 ---
 
-For examples, see the [LuaFramework](https://github.com/chaolunner/LuaFramework) GitHub respository.
+For examples, see the [xLuaFramework](https://github.com/chaolunner/xLuaFramework) GitHub respository.
 
 Basic Setup
 ---
