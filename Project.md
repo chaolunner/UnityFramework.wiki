@@ -55,42 +55,38 @@ In the **Your old repository’s clone URL** column fill in your project path an
 Add Submodule
 ---
 
-- Create UnityFrameworkStreamingAssets repository
+- Create UnityFramework repository
 
-- `$ git submodule add git@github.com:chaolunner/UnityFrameworkStreamingAssets.git Assets/StreamingAssets`
-
-- Move files from StreamingAssets folder to UnityFrameworkStreamingAssets folder
+- `$ git submodule add https://github.com/chaolunner/UnityFramework.git Assets/UnityFramework`
 
 Remove Submodule
 ---
 
-Use UnityFrameworkStreamingAssets for example
+Use UnityFramework for example
 
-- Open the .gitmodules and Delete
-
-  ```
-  [-][submodule "Assets/StreamingAssets"]
-
-  [-]path = Assets/StreamingAssets
-
-  [-]url = git@github.com:chaolunner/UnityFrameworkStreamingAssets.git
-  ```
-
-- Open the .git/modules folder and delete the StreamingAssets folder
-
-- Open the .git/config and Delete
+- Open the **.gitmodules** file and delete the following
 
   ```
-  [-][submodule "Assets/StreamingAssets"]
+  [submodule "Assets/UnityFramework"]
+	path = Assets/UnityFramework
+	url = https://github.com/chaolunner/UnityFramework.git
+  ```
 
-  [-]url = git@github.com:chaolunner/UnityFrameworkStreamingAssets.git
+- Open the **.git/modules/Assets** folder and delete the **UnityFramework** folder
+
+- Open the **.git/config** file and delete the following
+
+  ```
+  [submodule "Assets/UnityFramework"]
+	active = true
+	url = https://github.com/chaolunner/UnityFramework.git
   ```
 
 - Commit and Push your changes
 
-- `$ git rm --cached Assets/StreamingAssets`
+- `$ git rm --cached Assets/UnityFramework`
 
-- `$ rm -rf Assets/StreamingAssets`
+- `$ rm -rf Assets/UnityFramework`
 
 Replacing SSH with HTTPS in Submodule
 ---
@@ -103,7 +99,7 @@ Replacing SSH with HTTPS in Submodule
       url = https://github.com/chaolunner/UnityFramework.git
   [submodule "Assets/StreamingAssets"]
       path = Assets/StreamingAssets
-      url = https://github.com/chaolunner/EasyFrameworkStreamingAssets.git
+      url = https://github.com/chaolunner/UnityFrameworkStreamingAssets.git
   ```
 
 - Open Terminal and Enter the following commands
