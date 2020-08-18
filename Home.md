@@ -9,4 +9,3 @@ Welcome to the UnityFramework wiki!
 - [Console](https://github.com/chaolunner/UnityFramework/wiki/Console)
 - [Editor](https://github.com/chaolunner/UnityFramework/wiki/Editor)
 - [Utilities](https://github.com/chaolunner/UnityFramework/wiki/Utilities)
-- [AssetBundles](https://github.com/chaolunner/UnityFramework/wiki/AssetBundles)
